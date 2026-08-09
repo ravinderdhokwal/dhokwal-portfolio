@@ -1,26 +1,49 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-// EDIT: your real roles, most recent first.
+// EDIT: your real roles, most recent first. Each role can include multiple projects.
 const roles = [
   {
     company: "Amdocs",
     role: "Software Developer",
     period: "July, 2025 — Present",
-    summary: "One sentence on the team and what you own.",
-    highlights: [
-      "A specific thing you built or shipped, with a rough impact if you have one.",
-      "Another concrete contribution — a system you owned, a bug class you eliminated, a process you improved.",
+    projects: [
+      {
+        name: "Migration of Amaiz Billing Agent from Sequential-to-Agentic AI workflow",
+        stack: ["Python", "Langgraph", "MCP Server", "Langfuse", "amAIzPro framework"],
+        highlights: [
+          "Contributed to the migration of a production GenAI telecom chatbot from a sequential prompt -flow architecture to an agentic workflow system using LangGraph and MCP-based tool orchestration",
+          "Developed MCP server tools for telecom backend integrations, enabling agents to securely retrieve postpaid customer data such as billing details, payment history, and account information through API-driven tool calling.",
+          "Implemented agent -side payment workflows using LangGraph state graphs, conditional routing, and tool invocation logic to support multi-step conversational payment assistance.",
+          "Integrated Langfuse observability for tracing agent execution paths, monitoring tool interactions, and debugging multi-step conversational behavior."
+        ],
+      },
+      {
+        name: "Production Defect Fixing for Amaiz Billing Agent ( GenAI-based WhatsApp Chatbot)",
+        stack: ["Python", "Promt Engineering", "MongoDB", "amAIz framework"],
+        highlights: [
+          "Analyzed and optimized LLM-driven conversational pipelines by debugging prompt flows, backend logic, and inference outputs, improving system reliability.",
+          "Enhanced LLM-based intent classification accuracy through prompt engineering, failure case analysis, and iterative refinement of conversational logic.",
+          "Performed large-scale failure analysis on 200+ conversational traces and logs to identify LLM misalignment patterns and system bottlenecks"
+        ],
+      },
     ],
   },
   {
     company: "ISTC (CSIR-CSIO), Chandigarh",
     role: "Backend Developer Intern",
     period: "Jan, 2024 — April, 2024",
-    summary: "One sentence on the team and what you owned.",
-    highlights: [
-      "Concrete highlight.",
-      "Concrete highlight.",
+    projects: [
+      {
+        name: "ISTC Student Management System Portal",
+        stack: ["TypeScript", "Express.js", "React.js", "PostgreSQL", "Prisma", "REST APIs"],
+        highlights: [
+          "Designed a role-based backend system (Admin, Registrar, Teacher, Student) using Node.js and Express, supporting 200+ users with API-level authorization and secure access control.",
+          "Modeled data entities in PostgreSQL for relational data like users, roles, courses, subjects, attendance and announcements etc.",
+          "Developed RESTful APIs with centralized authentication & authorization for student lifecycle management, attendance tracking, announcements, and report/certificate generation, used daily by staff and students.",
+          "Collaborated with frontend developers to define API contracts and shared Postman collections, resolving 20+ integration issues and ensuring smooth end-to-end workflows on an on-premise server."
+        ],
+      },
     ],
   },
 ];
@@ -33,19 +56,33 @@ const roles = [
     {roles.map((r, i) => (
       <div class="relative pl-8 pb-12 last:pb-0" style={i < roles.length - 1 ? "border-left: 1px solid var(--border);" : ""}>
         <span class="absolute left-0 top-1.5 -translate-x-1/2 w-2.5 h-2.5 rounded-full" style="background: var(--accent);"></span>
-        <div class="flex items-baseline justify-between flex-wrap gap-2 mb-1">
+        <div class="flex items-baseline justify-between flex-wrap gap-2 mb-6">
           <h2 class="text-lg font-semibold" style="color: var(--text);">{r.role} · {r.company}</h2>
           <span class="font-mono text-xs" style="color: var(--text-muted);">{r.period}</span>
         </div>
-        <p class="mb-3" style="color: var(--text-muted);">{r.summary}</p>
-        <ul class="flex flex-col gap-1.5">
-          {r.highlights.map((h) => (
-            <li class="flex gap-2 text-sm leading-relaxed" style="color: var(--text);">
-              <span style="color: var(--accent);">–</span>
-              <span>{h}</span>
-            </li>
+
+        <div class="flex flex-col gap-8">
+          {r.projects.map((project) => (
+            <div>
+              <h3 class="text-base font-medium mb-2" style="color: var(--text);">{project.name}</h3>
+
+              <div class="flex flex-wrap gap-2 mb-3">
+                {project.stack.map((tech) => (
+                  <span class="font-mono text-xs px-2 py-1 rounded" style="background: var(--bg); color: var(--text-muted); border: 1px solid var(--border);">{tech}</span>
+                ))}
+              </div>
+
+              <ul class="flex flex-col gap-1.5">
+                {project.highlights.map((h) => (
+                  <li class="flex gap-2 text-sm leading-relaxed" style="color: var(--text);">
+                    <span style="color: var(--accent);">–</span>
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </div>
       </div>
     ))}
   </div>
