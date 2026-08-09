@@ -17,7 +17,7 @@ const nav = [
   { href: "/learnings", label: "learnings" },
 ];
 
-const currentPath = Astro.url.pathname;
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 <!doctype html>
 <html lang="en">
