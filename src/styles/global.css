@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg: #14181F;
+  --surface: #1C222B;
+  --surface-hover: #232A35;
+  --border: #2C333F;
+  --text: #EDEBE4;
+  --text-muted: #8B95A3;
+  --accent: #F2A65A;
+  --accent-dim: #C9884A;
+  --ok: #6FCF97;
+}
+
+* { scroll-behavior: smooth; }
+html { background: var(--bg); }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+}
+.font-mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+
+::selection { background: var(--accent); color: var(--bg); }
+
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+.status-dot { animation: blink 2.4s ease-in-out infinite; }

@@ -1,0 +1,77 @@
+---
+import '../styles/global.css';
+import { site } from '../config/site';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = site.description } = Astro.props;
+const [handleLocal, handleDomain = ''] = site.handle.split('.');
+
+const nav = [
+  { href: "/", label: "home" },
+  { href: "/projects", label: "projects" },
+  { href: "/experience", label: "experience" },
+  { href: "/learnings", label: "learnings" },
+];
+
+const currentPath = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="description" content={description} />
+    <title>{title} · {site.titleSuffix}</title>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <!-- signature element: a persistent status bar, like a CI badge, that frames the whole site as "currently building" -->
+    <div class="font-mono text-xs border-b" style="border-color: var(--border); background: var(--surface); color: var(--text-muted);">
+      <div class="max-w-4xl mx-auto px-6 py-2 flex items-center gap-2">
+        <span class="status-dot inline-block w-2 h-2 rounded-full" style="background: var(--ok);"></span>
+        <span>status: {site.statusMessage}</span>
+        <span class="ml-auto hidden sm:inline">last deploy: {new Date().toISOString().split('T')[0]}</span>
+      </div>
+    </div>
+
+    <header class="border-b" style="border-color: var(--border);">
+      <div class="max-w-4xl mx-auto px-6 py-5 flex items-center justify-between">
+        <a href="/" class="font-mono font-semibold tracking-tight" style="color: var(--text);">
+          {handleLocal}<span style="color: var(--accent);">.</span>{handleDomain}
+        </a>
+        <nav class="flex gap-1 font-mono text-sm">
+          {nav.map((item) => (
+            <a
+              href={item.href}
+              class="px-3 py-1.5 rounded transition-colors"
+              style={
+                currentPath === item.href
+                  ? `color: var(--bg); background: var(--accent);`
+                  : `color: var(--text-muted);`
+              }
+            >{item.label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 w-full max-w-4xl mx-auto px-6 py-14">
+      <slot />
+    </main>
+
+    <footer class="border-t" style="border-color: var(--border);">
+      <div class="max-w-4xl mx-auto px-6 py-8 flex flex-wrap items-center justify-between gap-4 font-mono text-xs" style="color: var(--text-muted);">
+        <span>&copy; {new Date().getFullYear()} {site.name}</span>
+        <div class="flex gap-5">
+          <a href={site.github} target="_blank" rel="noopener noreferrer" class="hover:underline" style="color: var(--text-muted);">github</a>
+          <a href={site.linkedin} target="_blank" rel="noopener noreferrer" class="hover:underline" style="color: var(--text-muted);">linkedin</a>
+          <a href={`mailto:${site.email}`} class="hover:underline" style="color: var(--text-muted);">{site.email}</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

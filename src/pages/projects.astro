@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// EDIT: replace with your real projects. 3-5 is plenty — curate, don't dump everything.
+const projects = [
+  {
+    name: "Project One",
+    tagline: "One line on what it does and who it's for.",
+    description: "2-4 sentences: the problem you were solving, the interesting technical decision you made, and one trade-off or challenge you hit. This is the part that actually differentiates you — not the tech list.",
+    stack: ["TypeScript", "Node.js", "PostgreSQL"],
+    github: "https://github.com/yourusername/project-one",
+    live: "https://project-one.example.com",
+    video: "", // link to a Loom/YouTube walkthrough, optional
+  },
+  {
+    name: "Project Two",
+    tagline: "One line on what it does and who it's for.",
+    description: "Same format — what, why, and one real trade-off or lesson.",
+    stack: ["Python", "FastAPI", "Redis"],
+    github: "https://github.com/yourusername/project-two",
+    live: "",
+    video: "",
+  },
+];
+---
+<Layout title="Projects">
+  <p class="font-mono text-sm mb-2" style="color: var(--accent);">// projects</p>
+  <h1 class="text-3xl font-semibold tracking-tight mb-3" style="color: var(--text);">Things I've built</h1>
+  <p class="mb-12 max-w-2xl" style="color: var(--text-muted);">
+    A handful of projects, picked for what they show rather than how many there are.
+  </p>
+
+  <div class="flex flex-col gap-6">
+    {projects.map((p) => (
+      <article class="rounded-lg border p-6" style="border-color: var(--border); background: var(--surface);">
+        <div class="flex items-baseline justify-between flex-wrap gap-2 mb-2">
+          <h2 class="text-xl font-semibold" style="color: var(--text);">{p.name}</h2>
+        </div>
+        <p class="font-mono text-sm mb-3" style="color: var(--accent);">{p.tagline}</p>
+        <p class="leading-relaxed mb-4" style="color: var(--text-muted);">{p.description}</p>
+
+        <div class="flex flex-wrap gap-2 mb-5">
+          {p.stack.map((s) => (
+            <span class="font-mono text-xs px-2 py-1 rounded" style="background: var(--bg); color: var(--text-muted); border: 1px solid var(--border);">{s}</span>
+          ))}
+        </div>
+
+        <div class="flex flex-wrap gap-4 font-mono text-sm">
+          {p.github && <a href={p.github} target="_blank" rel="noopener noreferrer" class="hover:underline" style="color: var(--text);">github →</a>}
+          {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer" class="hover:underline" style="color: var(--text);">live →</a>}
+          {p.video && <a href={p.video} target="_blank" rel="noopener noreferrer" class="hover:underline" style="color: var(--text);">walkthrough →</a>}
+        </div>
+      </article>
+    ))}
+  </div>
+</Layout>

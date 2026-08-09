@@ -1,0 +1,45 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../config/site';
+
+const highlights = [
+  { label: "focus", value: "Backend & AgenticAI Systems" },
+  { label: "based in", value: "Rewari, Haryana, India" },
+  { label: "currently", value: "Building / learning ___" }, // EDIT
+];
+---
+<Layout title="Home">
+  <section class="mb-16">
+    <p class="font-mono text-sm mb-4" style="color: var(--accent);">// software developer</p>
+    <h1 class="text-4xl sm:text-5xl font-semibold tracking-tight mb-6" style="color: var(--text);">
+      Hi, I'm {site.name}. <!-- EDIT -->
+    </h1>
+    <p class="text-lg leading-relaxed max-w-2xl" style="color: var(--text-muted);">
+      AgenticAI Application Developer. Backend Engineer. Computer Science Engineering Graduate.
+    </p>
+  </section>
+
+  <section class="mb-16 grid grid-cols-1 sm:grid-cols-3 gap-px rounded-lg overflow-hidden" style="background: var(--border);">
+    {highlights.map((h) => (
+      <div class="p-5" style="background: var(--surface);">
+        <p class="font-mono text-xs uppercase tracking-wide mb-1" style="color: var(--text-muted);">{h.label}</p>
+        <p class="text-sm" style="color: var(--text);">{h.value}</p>
+      </div>
+    ))}
+  </section>
+
+  <section class="flex flex-wrap gap-3">
+    <a href="/projects" class="px-5 py-2.5 rounded font-mono text-sm font-medium transition-colors" style="background: var(--accent); color: var(--bg);">
+      view projects →
+    </a>
+    <a href={site.github} target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded font-mono text-sm border transition-colors" style="border-color: var(--border); color: var(--text);">
+      github
+    </a>
+    <a href={site.linkedin} target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded font-mono text-sm border transition-colors" style="border-color: var(--border); color: var(--text);">
+      linkedin
+    </a>
+    <a href={site.resumePath} target="_blank" class="px-5 py-2.5 rounded font-mono text-sm border transition-colors" style="border-color: var(--border); color: var(--text);">
+      resume
+    </a>
+  </section>
+</Layout>

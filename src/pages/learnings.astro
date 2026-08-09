@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// EDIT: your real skills, grouped honestly (don't pad this).
+const skillGroups = [
+  { group: "Languages", items: ["JavaScript/TypeScript", "Python", "Go"] },
+  { group: "Backend", items: ["Node.js", "PostgreSQL", "Redis", "Docker"] },
+  { group: "Currently learning", items: ["System design", "Rust"] },
+];
+
+// EDIT: short, dated notes — like a changelog, not a blog. Newest first.
+const entries = [
+  {
+    date: "2026-08-01",
+    title: "What I learned setting up X",
+    body: "2-4 sentences on a specific thing you figured out this week. Keep it short and honest — a real note, not a polished essay.",
+  },
+  {
+    date: "2026-07-18",
+    title: "Notes on Y",
+    body: "Same format. Consistency over time matters more than length or polish here.",
+  },
+];
+---
+<Layout title="Learnings">
+  <p class="font-mono text-sm mb-2" style="color: var(--accent);">// learnings</p>
+  <h1 class="text-3xl font-semibold tracking-tight mb-12" style="color: var(--text);">Skills & notes</h1>
+
+  <section class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-16">
+    {skillGroups.map((g) => (
+      <div>
+        <h2 class="font-mono text-xs uppercase tracking-wide mb-3" style="color: var(--text-muted);">{g.group}</h2>
+        <ul class="flex flex-col gap-1.5">
+          {g.items.map((item) => (
+            <li class="text-sm" style="color: var(--text);">{item}</li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+
+  <section>
+    <h2 class="text-xl font-semibold mb-6" style="color: var(--text);">Journal</h2>
+    <div class="flex flex-col gap-6">
+      {entries.map((e) => (
+        <article class="rounded-lg border p-5" style="border-color: var(--border); background: var(--surface);">
+          <div class="flex items-baseline justify-between flex-wrap gap-2 mb-2">
+            <h3 class="font-semibold" style="color: var(--text);">{e.title}</h3>
+            <time class="font-mono text-xs" style="color: var(--text-muted);">{e.date}</time>
+          </div>
+          <p class="text-sm leading-relaxed" style="color: var(--text-muted);">{e.body}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</Layout>
