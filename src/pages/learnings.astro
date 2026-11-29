@@ -2,15 +2,15 @@
 import Layout from '../layouts/Layout.astro';
 
 const skillGroups = [
-  { group: "Languages", items: [ "Python", "JavaScript/TypeScript", "Java"] },
+  { group: "Languages", items: ["Python", "JavaScript/TypeScript", "Java"] },
   { group: "Backend", items: ["FastAPI", "Express.js", "RESTful APIs", "JWT"] },
-  { group: "GenAI", items: ["Langgraph", "MCP Servers", "Prompt Engineering"] },
+  { group: "GenAI", items: ["Langchain", "Langgraph", "MCP Servers"] },
   { group: "Databases", items: ["MongoDB", "PostgreSQL", "Schema Design"] },
   { group: "Tools", items: ["Linux", "Git", "Docker"] },
   { group: "CS Fundamentals", items: ["OOP", "Operating Systems", "DBMS", "Networking"] }
 ];
 
-const entries = [
+const journals = [
   {
     date: "9 August, 2026",
     title: "Explored async programming in depth...",
@@ -38,7 +38,7 @@ const entries = [
   <section>
     <h2 class="text-xl font-semibold mb-6" style="color: var(--text);">Journal</h2>
     <div class="flex flex-col gap-6">
-      {entries.map((e) => (
+      {journals.map((e) => (
         <article class="rounded-lg border p-5" style="border-color: var(--border); background: var(--surface);">
           <div class="flex items-baseline justify-between flex-wrap gap-2 mb-2">
             <h3 class="font-semibold" style="color: var(--text);">{e.title}</h3>
